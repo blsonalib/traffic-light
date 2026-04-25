@@ -4,20 +4,30 @@ const TrafficSignal = ({ trafficState }) => {
   const [currentColor, setCurrenColor] = useState('green');
 
   useEffect(() => {
-    let { next, duration } = trafficState[currentColor];
-    let timeOut = setTimeout(() => {
-      setCurrenColor(next);
-    }, [duration]);
-  }, [currentColor]);
+  // Find the object that matches currentColor
+  const obj = trafficState.find(d => d.backgroundColor === currentColor);
+
+  if (!obj) return; // safety check
+
+  console.log(obj);
+
+  const timeOut = setTimeout(() => {
+    setCurrenColor(obj.next);
+  }, obj.duration);
+
+  // Cleanup timeout when effect re-runs
+  return () => clearTimeout(timeOut);
+}, [currentColor, trafficState]);
 
   return (
     <div className="traffic-signal-container">
-      {Object.keys(trafficState).map((color) => (
+      {trafficState.map((color) => (
+        // console.log(color)
         <div
           className="traffic-signal"
           style={{
             backgroundColor:
-              color === currentColor && trafficState[color].backgroundColor,
+              color.backgroundColor === currentColor && color.backgroundColor,
           }}
         ></div>
       ))}
