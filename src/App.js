@@ -1,23 +1,29 @@
 import logo from './logo.svg';
-import './App.css';
+import './Styles.css';
+import TrafficSignal from './component/TrafficSignal';
+
+const trafficState = {
+  red: {
+    backgroundColor: 'red',
+    duration: 4000,
+    next: 'green',
+  },
+  yellow: {
+    backgroundColor: 'yellow',
+    duration: 1000,
+    next: 'red',
+  },
+  green: {
+    backgroundColor: 'green',
+    duration: 3000,
+    next: 'yellow',
+  },
+};
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <TrafficSignal trafficState={trafficState} />
     </div>
   );
 }
